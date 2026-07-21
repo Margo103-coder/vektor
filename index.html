@@ -44,6 +44,9 @@ h1{font-size:20px;font-weight:500;margin-bottom:2px}
 .n1{background:#e6f1fb;color:#185fa5}.n2{background:#eaf3de;color:#3b6d11}
 .n3{background:#eeedfe;color:#534ab7}.n4{background:#faeeda;color:#854f0b}
 .n5{background:#e1f5ee;color:#085041}.n6{background:#faece7;color:#993c1d}
+.n7{background:#fbe7f3;color:#9c2f6b}
+.mc.vro{border-left:3px solid #9c2f6b;border-radius:0 8px 8px 0;background:#fdf6fa}
+.ve-note{padding:10px 12px;border-radius:8px;background:#fbe7f3;border:0.5px solid #f0b8d9;font-size:11px;color:#7a2456;line-height:1.55;margin-top:8px}
 .gh{font-size:9px;padding:1px 4px;border-radius:3px;font-weight:500;margin-left:4px;background:#f1efe8;color:#888;border:0.5px solid #d3d1c7;display:inline}
 .tg{display:inline-block;padding:1px 5px;border-radius:3px;font-size:9px;font-weight:500;margin-right:2px}
 .tok{background:#fcebeb;color:#a32d2d}
@@ -108,7 +111,7 @@ tr:last-child td{border-bottom:none}
 <body>
 <div class="wrap">
 <h1>ИИ-агент «Вектор» — руководство по сборке MVP</h1>
-<p class="sub">Конвейеры · 6 модулей · шпаргалка · дорожная карта · KPI · материалы</p>
+<p class="sub">Конвейеры · 7 модулей (+ рекомендательный слой) · шпаргалка · дорожная карта · KPI · материалы</p>
 
 <div class="tabs">
   <button class="tab on" onclick="sw('va',this)">Вариант А</button>
@@ -156,7 +159,7 @@ tr:last-child td{border-bottom:none}
   </div>
 
   <div class="sep"></div>
-  <div class="pl" style="margin-top:0">6 модулей агента — Вариант А (названия из Vektor_MVP_v5, слайд 16)</div>
+  <div class="pl" style="margin-top:0">7 модулей агента — Вариант А (6 из Vektor_MVP_v5, слайд 16 + новый Модуль 7)</div>
   <div class="mg">
     <div class="mr2">
       <div class="mc lbl"><span class="num n1">1</span>Чтение и построение технологической модели<span class="gh">Г1</span></div>
@@ -182,7 +185,13 @@ tr:last-child td{border-bottom:none}
       <div class="mc lbl"><span class="num n6">6</span>Протокол КОП и обратная связь<span class="gh">Г3 Г4</span></div>
       <div class="mc vbl">Технолог вручную копирует JSON-вывод из чата в Excel/Google Sheets. Три листа ведутся вручную: Вывод агента / Протокол КОП / Ошибки агента. Статусы эксперт ставит в таблице. Обновление инженерной памяти — ручной перенос после экспертной валидации.</div>
     </div>
+    <div class="mr2">
+      <div class="mc lbl"><span class="num n7">7</span>Рекомендательный слой <span class="tg" style="background:#fbe7f3;color:#9c2f6b">новый</span><span class="gh">Г5 Г6</span></div>
+      <div class="mc vro">После challenge-вопроса Claude добавляет необязательное «Альтернативное направление» — не инструкцию, а гипотезу с условием («рассмотреть Х, если подтверждено Y»). Самопроверка на 2 пункта делается словами в промпте: (1) не противоречит ли пунктам чек-листа/регламента И-II-06 — технолог сверяет вручную; (2) не совпадает ли с известными паттернами аварий — Claude не сертифицирует безопасность, только флагирует «не найдено совпадений / есть совпадение — требует HAZOP». Категория оптимизации — только качественная (TAG / материалоёмкость / энергозатраты / эксплуатация), без цифр и CAPEX/OPEX.</div>
+    </div>
   </div>
+
+  <div class="ve-note"><strong>VE-сессии — отдельный трек, не в 7 модулей.</strong> Требуют функционально-стоимостных данных (Cost/Worth), которых у агента нет и не будет в MVP. См. вкладку «Идеальный агент».</div>
 
   <div class="pc2">
     <div class="pcb pros"><div class="pct">Преимущества</div><ul><li>Старт за 1 день — нет никаких настроек</li><li>Нет API-ключа и отдельной оплаты</li><li>Файлы проекта не нужно вставлять каждый раз</li><li>Нулевая техническая сложность</li><li>Полная независимость от IT на каждом шаге</li></ul></div>
@@ -257,7 +266,7 @@ tr:last-child td{border-bottom:none}
   </div>
 
   <div class="sep"></div>
-  <div class="pl" style="margin-top:0">6 модулей агента — Вариант Б (названия из Vektor_MVP_v5, слайд 16)</div>
+  <div class="pl" style="margin-top:0">7 модулей агента — Вариант Б (6 из Vektor_MVP_v5, слайд 16 + новый Модуль 7)</div>
   <div class="mg">
     <div style="display:grid;grid-template-columns:185px 1fr 1fr;gap:6px;margin-bottom:2px">
       <div class="mc lbl" style="background:#f1efe8;border-color:transparent"></div>
@@ -294,7 +303,14 @@ tr:last-child td{border-bottom:none}
       <div class="mc vte">Ручной перенос JSON в Excel. Три листа ведутся вручную. Эксперт ставит статусы в таблице.</div>
       <div class="mc vte">n8n автоматически пишет в 5 листов. Telegram-уведомление эксперту после каждого прогона. Обновление инженерной памяти — только после экспертной валидации.</div>
     </div>
+    <div class="mr3">
+      <div class="mc lbl"><span class="num n7">7</span>Рекомендательный слой <span class="tg" style="background:#fbe7f3;color:#9c2f6b">новый</span><span class="gh">Г5 Г6</span></div>
+      <div class="mc vro">Промпт расширен полем «Альтернативное направление» + категория оптимизации (TAG / материалоёмкость / энергозатраты / эксплуатация, без цифр). Технолог вручную сверяет с регламентом И-II-06 и красными флагами безопасности перед внесением в протокол.</div>
+      <div class="mc vro">Новый Code node: сверяет ключевые слова рекомендации с листом «Регламенты» → флаг <span class="code">REGULATION_CHECK</span> / <span class="code">NO_MATCH</span>. Второй Code node сверяет с листом «Red-flag паттерны аварий» → флаг <span class="code">SAFETY_NOT_MATCHED</span> (не сертификация, только сигнал для эксперта). Пишет в новый лист «Рекомендации».</div>
+    </div>
   </div>
+
+  <div class="ve-note"><strong>VE-сессии — отдельный трек (MVP-VE), не встроен в 7 модулей.</strong> Требует функционально-стоимостных данных (Cost/Worth), листа сметных данных и отдельной методологии Function Analysis → Creative Phase → Evaluation. Технологический граф модуля 1 и библиотека паттернов модуля 2 переиспользуются, но стоимостной блок — новая разработка.</div>
 
   <div class="pc2">
     <div class="pcb pros"><div class="pct">Преимущества</div><ul><li>Модуль 3: раздельные workflow = чистый Тест A/B архитектурно</li><li>Модуль 4: evidence-gating в Code node — не на доверии к LLM</li><li>Полная автоматизация модуля 6 — протокол без копипаста</li><li>Прямой путь к Qdrant без смены архитектуры</li><li>Повторяемость на любом количестве проектов</li></ul></div>
@@ -305,6 +321,12 @@ tr:last-child td{border-bottom:none}
     <div class="kc"><div class="kv">≥60%</div><div class="kl">Engineering Validity Rate</div></div>
     <div class="kc"><div class="kv">40–50%</div><div class="kl">Challenge Similarity</div></div>
     <div class="kc"><div class="kv">0</div><div class="kl">Dangerous conclusions</div></div>
+  </div>
+  <div class="pl">Новые KPI Модуля 7 (Г5 · Г6 — требуют отдельного blind-теста)</div>
+  <div class="krow">
+    <div class="kc"><div class="kv">?</div><div class="kl">Recommendation Acceptance Rate — % рекомендаций, принятых экспертом в работу</div></div>
+    <div class="kc"><div class="kv">0</div><div class="kl">Recommendation без условия применимости (нарушение формата)</div></div>
+    <div class="kc"><div class="kv">100%</div><div class="kl">Regulation/Safety-флаг проставлен для каждой рекомендации</div></div>
   </div>
 
   <div class="pl">Дорожная карта · 4 недели</div>
@@ -345,7 +367,7 @@ tr:last-child td{border-bottom:none}
   </div>
 
   <div class="sep"></div>
-  <div class="pl" style="margin-top:0">6 модулей идеального агента (названия из Vektor_MVP_v5, слайд 16)</div>
+  <div class="pl" style="margin-top:0">7 модулей идеального агента (6 из Vektor_MVP_v5, слайд 16 + новый Модуль 7)</div>
   <div class="mg">
     <div class="mr2">
       <div class="mc lbl"><span class="num n1">1</span>Чтение и построение технологической модели<span class="gh">Г1</span></div>
@@ -371,6 +393,17 @@ tr:last-child td{border-bottom:none}
       <div class="mc lbl"><span class="num n6">6</span>Протокол КОП и обратная связь<span class="gh">Г3 Г4</span></div>
       <div class="mc vpu">React-интерфейс с ролевым доступом. Approval workflow для обновления библиотеки эвристик. Версионирование anti-patterns. Полный audit trail. Аналитика KPI по сессиям и проектам.<br><span class="chip">React</span><span class="chip">PostgreSQL</span><span class="chip">RBAC</span><span class="chip">MLflow</span></div>
     </div>
+    <div class="mr2">
+      <div class="mc lbl"><span class="num n7">7</span>Рекомендательный слой <span class="tg" style="background:#fbe7f3;color:#9c2f6b">новый</span><span class="gh">Г5 Г6</span></div>
+      <div class="mc vpu">Rules-engine на структурированной базе нормативных документов (И-II-06 и др.), векторизованной в Qdrant, + отдельная библиотека red-flag паттернов инцидентов. Recommendation Confidence Score = f(совпадение с архивом, regulation-check, safety-флаг). Явный дисклеймер в UI: «не заменяет HAZOP / экспертизу безопасности». Оптимизация — только качественная категория, количественная оценка остаётся за технологом/сметчиком.<br><span class="chip">Rules engine (Python)</span><span class="chip">Qdrant — regulations</span><span class="chip">Confidence scoring</span></div>
+    </div>
+  </div>
+
+  <div class="ve-note">
+    <strong>VE-сессии (Value Engineering) — отдельный трек MVP-VE, не часть 7 модулей.</strong><br>
+    Переиспользует: технологический граф (модуль 1) и библиотеку паттернов (модуль 2) для Function Analysis.<br>
+    Требует нового: модуль Function-Cost (Cost/Worth ratio) на основе сметных данных — у агента их нет и в MVP не появится; фасилитация Creative Phase (генерация альтернатив без фильтрации — конфликтует с архитектурой evidence-gating); отдельные KPI (Г7: применимость VE-цикла, не Engineering Validity Rate).<br>
+    Статус: требует отдельного пилота после подтверждения Модуля 7 на реальной КОП-сессии.
   </div>
 
   <div class="cv">
